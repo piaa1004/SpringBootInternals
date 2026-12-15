@@ -1,8 +1,31 @@
 # SpringBootInternals
 
-Spring Boot의 자동 구성이 안에서 어떻게 동작하는지 소스 코드를 따라가며 정리한 노트입니다.
+Spring Boot의 **자동 구성이 안에서 어떻게 동작하는지** 소스 코드를 따라가며 정리한 노트입니다.
+`SpringApplication.run()`에서 출발해 `refresh()`, `ConfigurationClassPostProcessor`, `@EnableAutoConfiguration`과 `AutoConfigurationImportSelector`, `AutoConfiguration.imports`까지 이어지는 흐름을 순서대로 따라갑니다.
 
-`SpringApplication.run()`에서 출발해 `refresh()`, `ConfigurationClassPostProcessor`, `@EnableAutoConfiguration`과 `AutoConfigurationImportSelector`, `AutoConfiguration.imports`까지 이어지는 흐름을 순서대로 따라갑니다. Spring Security의 권한 검사와 JWT 운용 노트도 함께 들어 있습니다.
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)
+![Spring Framework](https://img.shields.io/badge/Spring%20Framework-6DB33F?logo=spring&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-6DB33F?logo=springsecurity&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white)
+
+> 2025년 7월에 정리했습니다. Spring Security의 권한 검사와 JWT 운용 노트도 함께 들어 있습니다.
+
+<br>
+
+## 목차
+
+- [한눈에 보기](#한눈에-보기)
+- [읽는 순서](#읽는-순서)
+
+<br>
+
+## 한눈에 보기
+
+<p align="center">
+  <img src="docs/images/overview.png" alt="자동 구성 흐름: SpringApplication.run() → refresh() → ConfigurationClassPostProcessor → @EnableAutoConfiguration → BeanDefinition 등록 → 빈 생성, 그리고 Security · JWT" width="100%">
+</p>
+
+<br>
 
 ## 읽는 순서
 
